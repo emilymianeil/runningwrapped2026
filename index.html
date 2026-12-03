@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1a0b2e">
+<title>Run Club Wrapped 2026</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:#000;font-family:"Avenir Next","Helvetica Neue",Arial,sans-serif;color:#fff}
+#app{position:fixed;inset:0;max-width:480px;margin:0 auto;overflow:hidden}
+.slide{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:calc(env(safe-area-inset-top,0px) + 64px) 28px calc(env(safe-area-inset-bottom,0px) + 40px);opacity:0;visibility:hidden;transform:translateX(6%);transition:opacity .35s,transform .35s,visibility .35s;overflow:hidden}
+.slide.on{opacity:1;visibility:visible;transform:none}
+.slide.past{transform:translateX(-6%)}
+.bars{position:absolute;top:calc(env(safe-area-inset-top,0px) + 12px);left:12px;right:12px;display:flex;gap:4px;z-index:10}
+.bars i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.3)}
+.bars i.d{background:#fff}
+.k{font-size:20px;font-weight:700;margin-bottom:14px;line-height:1.25}
+.big{font-size:clamp(64px,24vw,112px);font-weight:900;line-height:.92;letter-spacing:-.04em}
+.huge{font-size:clamp(44px,15vw,72px);font-weight:900;line-height:.98;letter-spacing:-.035em}
+.sub{font-size:19px;font-weight:600;margin-top:18px;line-height:1.35;opacity:.92}
+.small{font-size:14px;opacity:.75;margin-top:10px}
+.blob{position:absolute;border-radius:50%;filter:blur(2px);z-index:-1}
+.on .pop{animation:pop .6s cubic-bezier(.2,1.4,.4,1) both}
+.on .pop2{animation:pop .6s .25s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes pop{from{transform:scale(.5) rotate(-6deg);opacity:0}to{transform:none;opacity:1}}
+.pill{display:inline-block;background:#000;color:#fff;border-radius:99px;padding:8px 16px;font-weight:800;font-size:15px;margin:4px 6px 0 0}
+.podium{display:flex;align-items:flex-end;gap:8px;margin-top:26px;height:290px}
+.podium div{flex:1;border-radius:14px 14px 0 0;display:flex;flex-direction:column;align-items:center;padding-top:14px;font-weight:900;text-align:center;transform-origin:bottom;transform:scaleY(0)}
+.on .podium div{animation:rise .7s cubic-bezier(.2,1.2,.4,1) forwards}
+.on .podium .p2{animation-delay:.15s}.on .podium .p1{animation-delay:.5s}.on .podium .p3{animation-delay:0s}
+@keyframes rise{to{transform:scaleY(1)}}
+.podium span{font-size:34px}.podium b{font-size:17px;margin-top:4px;line-height:1.15;padding:0 4px}
+.tl{list-style:none;overflow-y:auto;max-height:62vh;margin-top:6px;padding-right:6px;-webkit-overflow-scrolling:touch}
+.tl li{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:11px 0;border-bottom:1px solid rgba(0,0,0,.18);font-weight:800;font-size:17px}
+.tl li small{display:block;font-weight:600;font-size:13px;opacity:.7}
+.tl li em{font-style:normal;font-size:15px;white-space:nowrap}
+.hint{position:absolute;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);left:0;right:0;text-align:center;font-size:12px;opacity:.55;z-index:10;pointer-events:none}
+.again{margin-top:26px;background:#fff;color:#1a0b2e;border:0;border-radius:99px;padding:14px 26px;font:800 16px inherit;font-family:inherit;align-self:flex-start}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.podium div{transform:none}}
+</style>
+</head>
+<body>
+<div id="app">
+<div class="bars" id="bars"></div>
+
+<section class="slide" style="background:linear-gradient(160deg,#2b0a4d,#7a1fa2 60%,#ff4fa3)">
+  <div class="blob" style="width:300px;height:300px;background:#ffd23f;right:-110px;top:80px;opacity:.9"></div>
+  <p class="k">Your year is in.</p>
+  <h1 class="big pop">Run<br>Club<br>Wrapped</h1>
+  <p class="sub" style="font-size:28px;font-weight:900">2026</p>
+  <p class="small">Tap or swipe to begin</p>
+</section>
+
+<section class="slide" style="background:#b6f23a;color:#0d2b00">
+  <p class="k">Your most frequent runs were</p>
+  <h2 class="huge pop">October<br>13–21</h2>
+  <p class="sub">3 runs in 9 days.<br>That's a streak, by our standards.</p>
+</section>
+
+<section class="slide" style="background:linear-gradient(180deg,#0a3dff,#00c2ff);">
+  <p class="k">Total volume</p>
+  <p class="sub" style="margin:0 0 6px">13 runs × almost 4k =</p>
+  <h2 class="big pop"><span id="cnt" data-to="52">0</span>k</h2>
+  <p class="sub">Give or take a few stretches we skipped.</p>
+</section>
+
+<section class="slide" style="background:linear-gradient(170deg,#ff7a00,#ff2d55)">
+  <p class="k">Hardest run</p>
+  <h2 class="huge pop">Em was too hungover.</h2>
+  <p class="sub" style="font-size:26px">So we just napped instead.</p>
+  <p class="small" style="font-size:40px;opacity:1">😴</p>
+</section>
+
+<section class="slide" style="background:#ffe14d;color:#2a1b00">
+  <p class="k">Most number of stretches</p>
+  <h2 class="big pop">Kish</h2>
+  <p class="sub">with <b style="font-size:34px">1</b> stretch.</p>
+  <p class="small">Yes, one. It was a big one.</p>
+</section>
+
+<section class="slide" style="background:linear-gradient(160deg,#3a0ca3,#f72585)">
+  <p class="k">Biggest pouter</p>
+  <h2 class="big pop">Grace</h2>
+  <p class="sub">Always.</p>
+  <p class="small" style="font-size:44px;opacity:1">😤</p>
+</section>
+
+<section class="slide" style="background:linear-gradient(170deg,#06c4a3,#0b3d91)">
+  <p class="k">Your running twin is</p>
+  <h2 class="huge pop">Forrest Gump</h2>
+  <div style="margin-top:22px">
+    <span class="pill pop2">South Carolina</span><span class="pill pop2">32</span><span class="pill pop2">Libra ♎</span>
+  </div>
+  <p class="sub">Run, Forrest. Run.</p>
+</section>
+
+<section class="slide" style="background:#f5e6ff;color:#3b0a5e">
+  <p class="k">Your running age is</p>
+  <h2 class="big pop" style="font-size:clamp(120px,48vw,220px)">91</h2>
+  <p class="sub">Knees included.</p>
+</section>
+
+<section class="slide" style="background:linear-gradient(180deg,#1a0b2e,#4b1d7a)">
+  <p class="k" style="text-align:center">Top runners</p>
+  <div class="podium">
+    <div class="p2" style="background:#c9d1d9;color:#222;height:76%"><span>🥈</span><b>Silver<br>Grace</b></div>
+    <div class="p1" style="background:#ffd23f;color:#3a2a00;height:100%"><span>🥇</span><b>Gold<br>Kish</b></div>
+    <div class="p3" style="background:#ff9e3d;color:#3a1a00;height:48%"><span>🟥</span><b>Sin Bin<br>Em</b></div>
+  </div>
+</section>
+
+<section class="slide" style="background:#ff6b6b;color:#2b0000;justify-content:flex-start">
+  <p class="k" style="margin-top:6px">Your timeline</p>
+  <ul class="tl" id="tl"></ul>
+</section>
+
+<section class="slide" style="background:linear-gradient(160deg,#ff4fa3,#7a1fa2 55%,#2b0a4d)">
+  <p class="k">That's a wrap.</p>
+  <h2 class="huge pop">Later<br>skaters.</h2>
+  <p class="sub">(in like 2 hours.)</p>
+  <button class="again" id="again">Replay</button>
+</section>
+
+<div class="hint" id="hint">Swipe or tap →</div>
+</div>
+
+<script>
+(function(){
+  var runs=[
+    ["Sun, Nov 22","12:24 a.m. – 12:30 a.m.","6 min"],
+    ["Fri, Nov 6","7:19 a.m. – 8:58 a.m.","1 hr 38 min"],
+    ["Mon, Nov 2","8:20 a.m. – 8:32 a.m.","12 min"],
+    ["Thu, Oct 29","7:14 a.m. – 8:50 a.m.","1 hr 36 min"],
+    ["Thu, Oct 22","7:18 a.m. – 8:56 a.m.","1 hr 39 min"],
+    ["Wed, Oct 21","9:03 a.m. – 9:06 a.m.","2 min"],
+    ["Thu, Oct 15","7:17 a.m. – 8:49 a.m.","1 hr 31 min"],
+    ["Tue, Oct 13","7:20 a.m. – 7:23 a.m.","2 min"],
+    ["Wed, Sep 23","7:18 a.m. – 7:19 a.m.","1 min"],
+    ["Sat, Sep 5","3:07 p.m. – 3:40 p.m.","33 min"],
+    ["Tue, Aug 25","7:16 a.m. – 8:46 a.m.","1 hr 30 min"],
+    ["Fri, Aug 14","7:20 a.m. – 8:47 a.m.","1 hr 27 min"],
+    ["Sun, Jul 19","8:54 a.m. – 9:01 a.m.","7 min"]
+  ];
+  var tl=document.getElementById("tl");
+  runs.forEach(function(r){
+    var li=document.createElement("li");
+    li.innerHTML="<span>"+r[0]+"<small>"+r[1]+"</small></span><em>"+r[2]+"</em>";
+    tl.appendChild(li);
+  });
+
+  var slides=[].slice.call(document.querySelectorAll(".slide"));
+  var bars=document.getElementById("bars"),hint=document.getElementById("hint");
+  slides.forEach(function(){bars.appendChild(document.createElement("i"))});
+  var cur=-1;
+
+  function counter(){
+    var el=document.getElementById("cnt"),to=+el.dataset.to,t0=null;
+    function step(t){
+      if(!t0)t0=t;
+      var p=Math.min((t-t0)/1400,1);
+      el.textContent=Math.round(to*(1-Math.pow(1-p,3)));
+      if(p<1)requestAnimationFrame(step);
+    }
+    el.textContent="0";requestAnimationFrame(step);
+  }
+
+  function go(n){
+    if(n<0||n>=slides.length||n===cur)return;
+    slides.forEach(function(s,i){
+      s.classList.remove("on","past");
+      if(i<n)s.classList.add("past");
+    });
+    // restart CSS animations
+    slides[n].offsetWidth;
+    slides[n].classList.add("on");
+    [].forEach.call(bars.children,function(b,i){b.className=i<=n?"d":""});
+    hint.style.display=n===0?"block":"none";
+    cur=n;
+    if(n===2)counter();
+    if(n===10)tl.scrollTop=0;
+  }
+
+  var app=document.getElementById("app"),sx=0,sy=0,moved=false;
+  app.addEventListener("touchstart",function(e){
+    sx=e.touches[0].clientX;sy=e.touches[0].clientY;moved=false;
+  },{passive:true});
+  app.addEventListener("touchend",function(e){
+    var dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;
+    if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5){
+      moved=true;go(dx<0?cur+1:cur-1);
+    }else if(Math.abs(dy)>10){moved=true}
+  },{passive:true});
+  app.addEventListener("click",function(e){
+    if(moved){moved=false;return}
+    if(e.target.id==="again"){go(0);return}
+    if(e.target.closest(".tl"))return;
+    var x=e.clientX-app.getBoundingClientRect().left;
+    go(x<app.offsetWidth*0.3?cur-1:cur+1);
+  });
+  document.addEventListener("keydown",function(e){
+    if(e.key==="ArrowRight"||e.key===" ")go(cur+1);
+    if(e.key==="ArrowLeft")go(cur-1);
+  });
+  go(0);
+})();
+</script>
+</body>
+</html>
